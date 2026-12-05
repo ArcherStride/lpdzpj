@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "msd-backtest：AI Agent 优先的量化投研框架",
+    "theme": "tech-dark",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "language": "zh",
+    "voice": "multi_male_ruyayichen_v3_uranus_bigtts",
+    "speechRate": 1.05,
+    "voiceInstructions": [
+      "儒雅沉稳、专业克制，具备技术发布会的节奏感与说服力"
+    ],
+    "bgmTrack": "ambient-tech.mp3",
+    "bgmVolumeDb": -18,
+    "sfxEnabled": true,
+    "sfxVolumeDb": -20,
+    "burnCaptions": false,
+    "targetTotalDurationSec": 340
+  },
+  "scenes": [
+    {
+      "id": "s01_cover",
+      "type": "cover",
+      "transition": "fade",
+      "assets": [
+        {
+          "id": "cover_bg",
+          "kind": "ai-image",
+          "prompt": "Dark minimalist cybernetic financial data matrix with subtle glowing emerald and cyan candlestick streams on deep obsidian background, clean architectural depth, high contrast, no text, no letters",
+          "aspectRatio": "16:9",
+          "fit": "cover",
+          "fallbackText": "msd-backtest 暗黑量化矩阵视觉背景"
+        }
+      ],
+      "content": {
+        "badge": "开源量化投研引擎 · v0.3.7",
+        "eyebrow": "AGENT-FIRST QUANT",
+        "title": "msd-backtest",
+        "titleAccent": "AI Agent 优先的量化框架",
+        "subtitle": "专为 AI 协作而生的 Rust 加速量化投研与回测引擎",
+        "author": "msd-rs / msd-backtest",
+        "event": "Open Source Showcase",
+        "date": "2026.12",
+        "highlights": [
+          {
+            "label": "全市场选股",
+            "value": "0.04 秒"
+          },
+          {
+            "label": "核心范式",
+            "value": "Agent-First"
+          }
+        ],
+        "badgeId": "cover_badge",
+        "assetId": "cover_bg",
+        "heroLayout": "bg-scrim"
+      },
+      "narration": "你试过让 AI 帮你写股票策略吗？[pause:250ms][show:cover_badge]代码明明跑通了，回测年化高达百分之三百，可一上实盘却频频翻车。其实，问题往往不在 AI 不够聪明，而在于你给它用的框架，根本不是为 AI 设计的。"
+    },
+    {
+      "id": "s02_pain_compare",
+      "type": "compare",
+      "transition": "wipe",
+      "content": {
+        "badge": "Pain Points",
+        "title": "为什么 AI 写量化总翻车？",
+        "subtitle": "人类靠直觉排查警告，但框架的体贴兜底会误导 AI Agent",
+        "slots": {
+          "left": {
+            "id": "col_human",
+            "eyebrow": "LEGACY FRAMEWORKS",
+            "title": "传统框架兜底",
+            "badge": "SILENT",
+            "tone": "neutral",
+            "items": [
+              {
+                "id": "h1",
+                "text": "参数拼错未识别",
+                "value": "静默忽略"
+              },
+              {
+                "id": "h2",
+                "text": "选出池外异常标的",
+                "value": "仅发警告"
+              },
+              {
+                "id": "h3",
+                "text": "财报按报告期对齐",
+                "value": "提前泄露"
+              },
+              {
+                "id": "h4",
+                "text": "复权价混算持仓成本",
+                "value": "口径错位"
+              }
+            ],
+            "summary": "人类会下意识排查警告，以为容错很贴心"
+          },
+          "right": {
+            "id": "col_ai",
+            "eyebrow": "AGENT BLIND SPOTS",
+            "title": "AI 致命盲区",
+            "badge": "MISLEAD",
+            "tone": "negative",
+            "items": [
+              {
+                "id": "a1",
+                "text": "不报错就确信已生效",
+                "value": "逻辑失真"
+              },
+              {
+                "id": "a2",
+                "text": "标的被丢弃仍以为正常",
+                "value": "组合退化"
+              },
+              {
+                "id": "a3",
+                "text": "偷看未来财报产生暴利",
+                "value": "虚假高收益",
+                "emphasis": {
+                  "id": "a3_mark",
+                  "mark": "highlight",
+                  "targetText": "偷看未来财报"
+                }
+              },
+              {
+                "id": "a4",
+                "text": "高送转触发假暴跌割肉",
+                "value": "误杀清仓"
+              }
+            ],
+            "summary": "AI 缺乏直觉自审，把假收益当成最优解"
+          }
+        }
+      },
+      "narration": "[show:col_human]传统量化框架是为人类设计的，遇到参数拼错或标的越界，往往静默忽略、只发一条警告，人类凭经验会顺手排查。[pause:200ms][show:col_ai]但 AI 没有这种直觉，只要程序没报错，它就确信自己写对了，甚至在不知情中[mark:a3_mark]偷看未来财报、混算除权成本，最后信心满满地交出一份虚假暴利。"
+    },
+    {
+      "id": "s03_philosophy",
+      "type": "statement",
+      "transition": "fade",
+      "content": {
+        "sectionLabel": "01 · 核心哲学",
+        "eyebrow": "DESIGN PHILOSOPHY",
+        "statement": {
+          "id": "stmt_core",
+          "text": "人类的容错兜底，是 AI Agent 的致命盲区",
+          "accentText": "AI Agent 的致命盲区",
+          "emphasis": {
+            "id": "stmt_mark",
+            "mark": "underline",
+            "targetText": "致命盲区"
+          }
+        },
+        "detail": "对 Agent 而言，一个会显式报错、大喊大叫的框架，远胜过体贴兜底的框架。",
+        "attribution": "msd-backtest 第一性原理"
+      },
+      "narration": "这正是 msd-backtest 诞生的起点。[pause:350ms][show:stmt_core]对人类来说很贴心的容错兜底，恰恰是 AI Agent 的[mark:stmt_mark]致命盲区。想让 AI 真正做好量化，就必须把正确性下沉为硬约束，让框架在出错时大声叫停，而不是替它默默圆场。"
+    },
+    {
+      "id": "s04_guardrails",
+      "type": "cards",
+      "transition": "slide-left",
+      "content": {
+        "badge": "Hard Guardrails",
+        "title": "四大金融级防坑硬约束",
+        "subtitle": "不靠文档苦口婆心提醒，直接写死在框架不变量里",
+        "columns": 2,
+        "cards": [
+          {
+            "id": "card_failfast",
+            "badge": "01",
+            "tag": "FAIL-FAST",
+            "title": "零容忍显式报错",
+            "description": "未识别参数、日期越界与池外标的直接报错中断，拒绝静默降级。",
+            "metric": "0 静默吞参",
+            "tone": "primary",
+            "emphasis": {
+              "id": "m_failfast",
+              "mark": "highlight",
+              "targetText": "拒绝静默降级"
+            }
+          },
+          {
+            "id": "card_price",
+            "badge": "02",
+            "tag": "DUAL TRACK",
+            "title": "价格双轨与 AST 检查",
+            "description": "后复权算技术指标，原始价算估值；pos.ror 自动闭环除权稀释。",
+            "metric": "AST 拦截混算",
+            "tone": "secondary"
+          },
+          {
+            "id": "card_fin",
+            "badge": "03",
+            "tag": "NO LOOKAHEAD",
+            "title": "财报披露日防穿越",
+            "description": "严格按 04-30、08-31、10-31 法定截止日 backward asof 对齐。",
+            "metric": "零未来函数",
+            "tone": "positive",
+            "highlighted": true
+          },
+          {
+            "id": "card_match",
+            "badge": "04",
+            "tag": "A-SHARE",
+            "title": "真实 A 股撮合约束",
+            "description": "默认 next_vwap 撮合，内置整手、停牌与分模式涨跌停限制。",
+            "metric": "默认 next_vwap",
+            "tone": "primary"
+          }
+        ]
+      },
+      "narration": "所以我们把金融级风控直接做成了框架不变量。[show:card_failfast]首先，参数拼错或标的越界立刻报错中断，[mark:m_failfast]拒绝静默降级。[show:card_price]其次，复权价与原始价双轨隔离，配合代码静态检查，防止高送转算错持仓盈亏。[show:card_fin]再者，财报严格按法定披露日对齐，封堵未来函数。[show:card_match]撮合也默认按次日成交均价执行，真实还原整手、停牌与涨跌停约束。"
+    },
+    {
+      "id": "s05_perf_metrics",
+      "type": "metrics",
+      "transition": "slide-left",
+      "content": {
+        "badge": "Benchmark",
+        "title": "Rust 底座实测性能",
+        "subtitle": "msd-rs 与 py-alpha-lib 向量化驱动，把高频试错压进秒级",
+        "cards": [
+          {
+            "id": "m_vol",
+            "eyebrow": "5031 STOCKS",
+            "label": "全市场量价选股",
+            "value": "0.04",
+            "unit": "秒",
+            "delta": "月线三连阳+放量",
+            "trend": "up",
+            "accent": "primary",
+            "caption": "覆盖 5031 只股票截面筛选",
+            "emphasis": {
+              "id": "m_vol_mark",
+              "mark": "zoom",
+              "targetText": "0.04"
+            }
+          },
+          {
+            "id": "m_fin",
+            "eyebrow": "5031 STOCKS",
+            "label": "全市场基本面选股",
+            "value": "0.07",
+            "unit": "秒",
+            "delta": "3年盈利+大盘+均线",
+            "trend": "up",
+            "accent": "secondary",
+            "caption": "财报指标与技术均线联合过滤"
+          },
+          {
+            "id": "m_bt",
+            "eyebrow": "5000 × 5 YEARS",
+            "label": "5年全市场组合回测",
+            "value": "5",
+            "unit": "秒",
+            "delta": "德雷曼半年度调仓",
+            "trend": "up",
+            "accent": "positive",
+            "highlighted": true,
+            "caption": "5000 只股票按日撮合 5 年"
+          }
+        ],
+        "contextItems": [
+          {
+            "label": "DATA ENGINE",
+            "value": "msd-rs (Rust)"
+          },
+          {
+            "label": "COMPUTE",
+            "value": "py-alpha-lib + Polars"
+          },
+          {
+            "label": "ITERATION",
+            "value": "秒级高频闭环"
+          }
+        ]
+      },
+      "narration": "光严谨还不够，AI 调优依赖高频试错，它会评估实验的时间成本，太长的耗时就会抽样，从而产生幻觉。而在 msd-backtest 中，[show:m_vol]五千只股票量价选股只需[mark:m_vol_mark]零点零四秒，[show:m_fin]叠加三年财报筛选零点零七秒，[show:m_bt]五千股五年按日组合回测也仅需五秒。这种性能，才得以让 AI 尽情发挥。"
+    },
+    {
+      "id": "s06_lifecycle",
+      "type": "steps",
+      "transition": "fade",
+      "content": {
+        "badge": "Lifecycle",
+        "title": "三阶段向量化生命周期",
+        "subtitle": "兼顾极致算力吞吐、零前视安全与 Agent 可读反馈",
+        "summary": {
+          "label": "COMPLEXITY",
+          "value": "O(N×T²) → O(N×T)"
+        },
+        "layout": "horizontal",
+        "steps": [
+          {
+            "id": "st_prep",
+            "label": "01",
+            "tag": "PREPARE",
+            "title": "prepare() 预计算",
+            "description": "全时序向量化计算静态因子，消除循环开销",
+            "metricLabel": "复杂度",
+            "metricValue": "O(N × T)"
+          },
+          {
+            "id": "st_exec",
+            "label": "02",
+            "tag": "EXECUTE",
+            "title": "execute() 单向推进",
+            "description": "按时间步单向推进，先卖后买两阶段撮合",
+            "metricLabel": "防穿越",
+            "metricValue": "单向时间轴"
+          },
+          {
+            "id": "st_fin",
+            "label": "03",
+            "tag": "FINALIZE",
+            "title": "finalize() 语义诊断",
+            "description": "收尾汇总策略诊断字典，直接并入汇报",
+            "metricLabel": "输出格式",
+            "metricValue": "MD + JSON",
+            "highlighted": true,
+            "emphasis": {
+              "id": "st_fin_mark",
+              "mark": "highlight",
+              "targetText": "语义诊断"
+            }
+          }
+        ]
+      },
+      "narration": "这种极致速度，背后是一套清晰的三阶段生命周期。[show:st_prep]第一阶段在回测前将静态指标一次性向量化算完，大幅压缩计算开销。[show:st_exec]第二阶段再按交易日单向推进，严格执行先卖后买的两阶段撮合。[show:st_fin]最后收尾阶段输出结构化的[mark:st_fin_mark]语义诊断，让 AI 不只看到一条收益曲线，更能读懂每笔交易背后的真实行为。"
+    },
+    {
+      "id": "s07_four_in_one",
+      "type": "table",
+      "transition": "wipe",
+      "content": {
+        "badge": "All-in-One",
+        "title": "四位一体量化投研矩阵",
+        "subtitle": "从因子挖掘、选股过滤到多资产组合轮动，一套框架全链路打通",
+        "highlightFirstColumn": true,
+        "columns": [
+          {
+            "id": "c_mod",
+            "label": "核心模块",
+            "align": "left"
+          },
+          {
+            "id": "c_role",
+            "label": "投研阶段",
+            "align": "left"
+          },
+          {
+            "id": "c_cap",
+            "label": "关键能力",
+            "align": "left"
+          },
+          {
+            "id": "c_out",
+            "label": "核心产出",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          {
+            "id": "r_factor",
+            "cells": [
+              "mbt.factor",
+              "因子研究与评估",
+              "Python与WQ101公式",
+              "IC/分层/中性化报告"
+            ]
+          },
+          {
+            "id": "r_select",
+            "cells": [
+              "mbt.Selector",
+              "横截面漏斗选股",
+              "Panel矩阵与Polars过滤",
+              "候选股池与中间因子"
+            ]
+          },
+          {
+            "id": "r_strat",
+            "cells": [
+              "mbt.Strategy",
+              "单标的择时回测",
+              "独立账户细粒度验证",
+              "买卖点与周期归因"
+            ]
+          },
+          {
+            "id": "r_port",
+            "cells": [
+              "PortfolioStrategy",
+              "多标的组合轮动",
+              "共享资金池与双层联动",
+              "调仓权重与组合净值"
+            ]
+          }
+        ],
+        "highlights": [
+          {
+            "id": "hl_factor",
+            "scope": "row",
+            "rowId": "r_factor",
+            "tone": "secondary",
+            "tag": "FACTOR",
+            "label": "内置因果性探针"
+          },
+          {
+            "id": "hl_port",
+            "scope": "row",
+            "rowId": "r_port",
+            "tone": "positive",
+            "tag": "PORTFOLIO",
+            "label": "单文件双层联动"
+          }
+        ]
+      },
+      "narration": "有了稳固底座，日常投研的四个核心环节也全部装进了同一套框架，不用再跨工具反复倒腾数据。[show:r_factor][mark:hl_factor]你可以先做因子挖掘，直接写公式并由因果探针把关；[show:r_select]接着用漏斗式选股快速筛出候选池；[show:r_strat]再对单只股票验证择时买卖点；[show:r_port][mark:hl_port]最终落到共享资金池的多股组合轮动，一套口径从头跑到尾。"
+    },
+    {
+      "id": "s08_dual_layer",
+      "type": "media",
+      "transition": "slide-left",
+      "assets": [
+        {
+          "id": "dual_layer_flow",
+          "kind": "mermaid",
+          "prompt": "flowchart LR\n  A[\"单文件 .py\"] --> B[\"Selector 选股\"]\n  B --> C[\"活跃白名单\"]\n  C --> D[\"Runoff 保护\"]\n  D --> E[\"先卖后买撮合\"]",
+          "aspectRatio": "16:9",
+          "fit": "contain",
+          "fallbackText": "单文件双层联动：Selector 历史切片选股 -> 活跃白名单 -> Runoff 淘汰保护 -> 先卖后买撮合"
+        }
+      ],
+      "content": {
+        "badge": "Dual-Layer",
+        "title": "单文件实现",
+        "titleAccent": "动态双层轮动",
+        "subtitle": "在同一个 Python 文件中组合 Selector 与 PortfolioStrategy，零配置直接开跑",
+        "layout": "split-right-text",
+        "assetId": "dual_layer_flow",
+        "caption": "FIG 01 · 单文件双层动态轮动链路",
+        "captionTag": "ZERO-CONFIG LINKAGE",
+        "points": [
+          {
+            "id": "dl_1",
+            "badge": "1",
+            "title": "无前视动态选股",
+            "text": "执行期安全切片，杜绝未来信息穿越",
+            "emphasis": {
+              "id": "dl_1_mark",
+              "mark": "highlight",
+              "targetText": "安全切片"
+            }
+          },
+          {
+            "id": "dl_2",
+            "badge": "2",
+            "title": "淘汰池自然平仓",
+            "text": "Runoff 保护持仓平滑退出不踩踏"
+          },
+          {
+            "id": "dl_3",
+            "badge": "3",
+            "title": "参数自动精准派发",
+            "text": "命令行 -a 参数自动匹配对应构造"
+          }
+        ]
+      },
+      "narration": "在工程形态上，它同样做到了极致轻盈：选股和组合交易可以写在同一个 Python 文件里，无需配置文件，也无需编译。[show:dl_1]运行中周期调用选股器时，底层自动做[mark:dl_1_mark]安全切片，绝不泄露未来行情。[show:dl_2]掉出新名单的老持仓不会强行踩踏，而是只平不开、平滑退出。[show:dl_3]命令行传入的参数，也会自动精准分发给对应模块。"
+    },
+    {
+      "id": "s09_self_falsify",
+      "type": "code",
+      "transition": "fade",
+      "content": {
+        "badge": "Anti-Overfit",
+        "title": "内建样本外与多起点自我证伪",
+        "subtitle": "把防过拟合做成一条命令，让 AI 自己检验策略是不是运气",
+        "language": "bash",
+        "filename": "cli-verification.sh",
+        "code": "# 1. 一行内联公式：行业市值中性化 + 样本外因子检验\nuv run python -m mbt.factor \\\n  -E 'bp=f003 / raw_close' \\\n  --winsorize mad --neutralize industry,mktcap \\\n  --holdout 2025-01-01 -S\n\n# 2. 多起点稳定性 + 样本外划分 + 预热期回测\nuv run python -m mbt.run.cli strategy/dreman.py \\\n  -b 2022-01-01,2023-01-01,2024-01-01 \\\n  --holdout 2024-01-01 --warmup-bars 60 -S",
+        "highlights": [
+          {
+            "id": "hl_fac_cli",
+            "lines": [
+              2,
+              5
+            ],
+            "tag": "FACTOR CLI",
+            "metric": "OOS + FWL",
+            "label": "内联公式直接中性化评估",
+            "description": "支持 -E 直接输入因子公式，自动推断财报字段并完成去极值与中性化。"
+          },
+          {
+            "id": "hl_bt_cli",
+            "lines": [
+              8,
+              10
+            ],
+            "tag": "SELF-FALSIFY",
+            "metric": "MULTI-START",
+            "label": "多起点与 Holdout 暴露过拟合",
+            "description": "逗号传入多个起点配合样本外切分，自动计算过拟合比率并输出摘要。",
+            "emphasis": {
+              "id": "hl_bt_mark",
+              "mark": "zoom"
+            }
+          }
+        ],
+        "footerNote": {
+          "label": "确定性保证",
+          "value": "同输入必同输出"
+        }
+      },
+      "narration": "当然，跑得快、没漏洞还不够，量化最怕的是在单一时间段里过度拟合、自我欺骗。[show:hl_fac_cli]在因子阶段，一条命令就能把公式自动完成去极值、行业市值中性化和样本外检验。[show:hl_bt_cli][mark:hl_bt_mark]回测时也能同时传入多个起始日期并划出样本外区间，用完全确定的复现结果，逼着 AI 自己检验策略究竟是真规律，还是撞大运。"
+    },
+    {
+      "id": "s10_vibe_loop",
+      "type": "media",
+      "transition": "slide-left",
+      "assets": [
+        {
+          "id": "vibe_loop_flow",
+          "kind": "mermaid",
+          "prompt": "flowchart LR\n  U[\"策略想法 / 截图\"] --> A[\"AI Agent + Skill\"]\n  A --> B[\"搭环境写策略\"]\n  B --> C[\"秒级回测证伪\"]\n  C --> D[\"诊断调优报告\"]\n  D -. 迭代 .-> B",
+          "aspectRatio": "16:9",
+          "fit": "contain",
+          "fallbackText": "Vibe Coding 闭环：策略想法或截图 -> AI Agent + Skill -> 自动搭环境写代码 -> 秒级回测与证伪 -> 诊断调优生成报告"
+        }
+      ],
+      "content": {
+        "badge": "Vibe Coding",
+        "title": "一句话或一张图",
+        "titleAccent": "跑通量化闭环",
+        "subtitle": "安装 Skill 后，主流 AI 即可自主完成数据、编码与策略迭代",
+        "layout": "split-left-text",
+        "assetId": "vibe_loop_flow",
+        "caption": "FIG 02 · Agent-First Vibe Coding 闭环",
+        "captionTag": "SKILL DRIVEN",
+        "points": [
+          {
+            "id": "vc_1",
+            "badge": "A",
+            "title": "多 Agent 开箱适配",
+            "text": "支持 Claude Code、Codex 与 Antigravity"
+          },
+          {
+            "id": "vc_2",
+            "badge": "B",
+            "title": "支持识图复刻策略",
+            "text": "贴一张策略截图即可复刻",
+            "emphasis": {
+              "id": "vc_2_mark",
+              "mark": "underline",
+              "targetText": "策略截图"
+            }
+          },
+          {
+            "id": "vc_3",
+            "badge": "C",
+            "title": "机读契约随查随用",
+            "text": "完整 pydoc 与字段语义直接内嵌仓库"
+          }
+        ]
+      },
+      "narration": "把这些能力封装成标准技能包后，写量化就真正进入了对话驱动的新体验。[show:vc_1]无论你平时习惯用 Claude Code、Codex 还是 Antigravity，[show:vc_2]刷到好思路，甚至只需贴给它一张[mark:vc_2_mark]策略截图，[show:vc_3]AI 就能顺着内置的文档契约，自己搭好数据环境、写出策略、反复回测证伪，最后把优化报告交到你手里。"
+    },
+    {
+      "id": "s11_ecosystem",
+      "type": "cards",
+      "transition": "wipe",
+      "content": {
+        "badge": "Ecosystem",
+        "title": "从研究到日常跟踪的完整生态",
+        "subtitle": "策略跑通之后，管理、分享与每日提醒同样开箱即用",
+        "columns": 3,
+        "cards": [
+          {
+            "id": "eco_ui",
+            "badge": "UI",
+            "tag": "mbt-server",
+            "title": "Web 投研控制台",
+            "description": "内置可视化面板，管理策略库、运行队列与多维绩效看板。",
+            "metric": "FastAPI + UI",
+            "tone": "primary"
+          },
+          {
+            "id": "eco_share",
+            "badge": "PDF",
+            "tag": "mbt-share",
+            "title": "无损策略分享卡",
+            "description": "打包源码与环境为 Hybrid PDF，支持安全审计与一键复现。",
+            "metric": "无损可复现",
+            "tone": "positive",
+            "highlighted": true,
+            "emphasis": {
+              "id": "eco_share_mark",
+              "mark": "highlight",
+              "targetText": "一键复现"
+            }
+          },
+          {
+            "id": "eco_notify",
+            "badge": "BOT",
+            "tag": "mbt.notify",
+            "title": "每日信号推送",
+            "description": "收盘自动计算最新调仓权重，通过 Webhook 推送到常用终端。",
+            "metric": "Apprise 多端",
+            "tone": "secondary"
+          }
+        ]
+      },
+      "narration": "当一个策略真的通过了严格考验，后续的落地工具也早已备齐。[show:eco_ui]内置的 Web 控制台让你能直观管理策略库与回测看板；[show:eco_share]想把策略分享给朋友，它能无损打包成自带源码的混合 PDF，安全审计后即可[mark:eco_share_mark]一键复现；[show:eco_notify]收盘后还能自动计算最新调仓信号，实时推送到你的手机或常用终端。"
+    },
+    {
+      "id": "s12_cta",
+      "type": "code",
+      "transition": "fade",
+      "content": {
+        "badge": "Get Started",
+        "title": "两条命令开启 Agent 量化流",
+        "subtitle": "BSD-2-Clause 开源协议，欢迎体验并反馈你的第一个策略",
+        "language": "bash",
+        "filename": "quickstart.sh",
+        "code": "# 1. 为你的 AI Agent 安装量化技能\nnpx skills add msd-rs/msd-backtest\n\n# 2. 或在本地环境安装 CLI 工具链\nuv add \"msd-backtest[cli]\"\n\n# 3. 随时查看模块与算子自解释契约\nuv run python -m pydoc mbt",
+        "highlights": [
+          {
+            "id": "cta_skill",
+            "lines": [
+              1,
+              2
+            ],
+            "tag": "FOR AI AGENT",
+            "metric": "1 COMMAND",
+            "label": "一行安装量化 Skill",
+            "description": "让编码助手立刻掌握数据语义、选股回测与防过拟合能力。"
+          },
+          {
+            "id": "cta_cli",
+            "lines": [
+              4,
+              5
+            ],
+            "tag": "FOR DEVELOPER",
+            "metric": "PYTHON 3.12+",
+            "label": "uv 一键安装本地 CLI",
+            "description": "单文件纯 Python 开发，秒级运行本地选股、因子评估与组合回测。"
+          }
+        ],
+        "footerNote": {
+          "label": "GitHub (BSD-2-Clause)",
+          "value": "github.com/msd-rs/msd-backtest"
+        }
+      },
+      "narration": "如果你也想把自己的交易想法，交给 AI 可靠地验证一遍，现在就可以直接上手。[show:cta_skill]只需一行命令，为你的编码助手装上量化技能包；[show:cta_cli]也可以用 uv 在本地安装命令行工具亲自开发。项目已在 GitHub 开源，欢迎搜索 msd-backtest，开启你的极速量化工作流。"
+    }
+  ]
+}

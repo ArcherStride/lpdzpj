@@ -1,0 +1,20 @@
+{
+    "cSpell.words": [
+        "backtest",
+        "dtype",
+        "elsejj",
+        "fastapi",
+        "GCASH",
+        "GSHARE",
+        "numpy",
+        "pymsd",
+        "pytest",
+        "setuptools"
+    ],
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.analysis.diagnosticsSource": "Pylance + Pyrefly"
+}
